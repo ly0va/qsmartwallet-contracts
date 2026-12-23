@@ -19,7 +19,7 @@ import {ECDSAValidator} from "../src/validators/ECDSAValidator.sol";
 import {HybridValidator} from "../src/validators/HybridValidator.sol";
 import {LeanSphincsValidator} from "../src/validators/LeanSphincsValidator.sol";
 
-abstract contract QuantumDeployment is CommonBase {
+abstract contract Create2Deployment is CommonBase {
     /// upstream's verifier: assembled bytes, shipped in the pinned submodule (not compiled here)
     string internal constant LEAN_SPHINCS_INITCODE = "lib/lean-sphincs/evm/bytecode/leansphincs_initcode.hex";
     address internal constant ENTRYPOINT = 0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108; // EntryPoint v0.8

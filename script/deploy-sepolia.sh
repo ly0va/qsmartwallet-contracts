@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Deploys the production contracts to Sepolia at their fixed CREATE2 addresses (script/QuantumDeployment.sol).
+# Deploys the production contracts to Sepolia at their fixed CREATE2 addresses (script/Create2Deployment.sol).
 # Settings come from the gitignored .env.sepolia next to foundry.toml: VITE_SEPOLIA_RPC_URL and DEPLOYER_PRIVATE_KEY
 # (a key holding Sepolia ETH).
-#   ./script/deploy-quantum.sh              dry run: simulates against Sepolia, prints the addresses and estimated cost
-#   ./script/deploy-quantum.sh --broadcast  sends the transactions
+#   ./script/deploy-sepolia.sh              dry run: simulates against Sepolia, prints the addresses and estimated cost
+#   ./script/deploy-sepolia.sh --broadcast  sends the transactions
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_FILE="$ROOT/.env.sepolia"
@@ -24,5 +24,5 @@ echo "deployer $deployer, balance $(cast balance --ether "$deployer" --rpc-url "
 cd "$ROOT"
 # Sepolia runs Glamsterdam: EIP-8037 charges ~1,530 gas per byte of new state (deployed code included) where
 # forge's simulation still charges 200, so its gas limits come out up to ~7.6x short. Pad 10x; unused gas is refunded.
-forge script script/DeployQuantum.s.sol --rpc-url "$VITE_SEPOLIA_RPC_URL" \
+forge script script/Deploy.s.sol --rpc-url "$VITE_SEPOLIA_RPC_URL" \
   --private-key "$DEPLOYER_PRIVATE_KEY" --slow --gas-estimate-multiplier 1000 "$@"

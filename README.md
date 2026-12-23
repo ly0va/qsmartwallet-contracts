@@ -77,8 +77,8 @@ implementation and the factory) go through the standard CREATE2 deployer
 anyone can deploy them to a new chain and get the addresses the wallet already knows.
 
 ```bash
-./script/deploy-quantum.sh               # dry run against Sepolia: addresses and estimated cost
-./script/deploy-quantum.sh --broadcast   # send
+./script/deploy-sepolia.sh               # dry run against Sepolia: addresses and estimated cost
+./script/deploy-sepolia.sh --broadcast   # send
 ```
 
 Both read a gitignored `.env.sepolia` next to `foundry.toml`, with `VITE_SEPOLIA_RPC_URL` (a Sepolia RPC) and
@@ -86,6 +86,6 @@ Both read a gitignored `.env.sepolia` next to `foundry.toml`, with `VITE_SEPOLIA
 
 `deployments/deployments.json` lists every deployment ever made, newest last, and the wallet reads it. It is
 append-only: changing a deployed contract's source, the compiler settings, the remappings or a pinned library changes
-its address, and `test/Deployment.t.sol` fails until a new entry is **appended** (`forge script DeployQuantum --sig
+its address, and `test/Deployment.t.sol` fails until a new entry is **appended** (`forge script Deploy --sig
 "print()"` prints it). Old entries stay, because accounts made from them are updated in place. `beta-2` is live on
 Sepolia.

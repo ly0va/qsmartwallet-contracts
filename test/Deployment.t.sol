@@ -3,15 +3,15 @@ pragma solidity ^0.8.28;
 
 import {Test} from "forge-std/Test.sol";
 
-import {QuantumDeployment} from "../script/QuantumDeployment.sol";
-import {DeploymentsFile} from "../script/DeploymentsFile.sol";
+import {Create2Deployment} from "../script/Create2Deployment.sol";
+import {DeploymentsJson} from "../script/DeploymentsJson.sol";
 import {PQSmartAccount} from "../src/PQSmartAccount.sol";
 import {PQSmartAccountFactory} from "../src/PQSmartAccountFactory.sol";
 import {ECDSAValidator} from "../src/validators/ECDSAValidator.sol";
 import {HybridValidator} from "../src/validators/HybridValidator.sol";
 
 ///   forge test --mc DeploymentTest -vv
-contract DeploymentTest is Test, QuantumDeployment, DeploymentsFile {
+contract DeploymentTest is Test, Create2Deployment, DeploymentsJson {
     /// The standard CREATE2 deployer's runtime code
     bytes internal constant CREATE2_DEPLOYER_CODE =
         hex"7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe03601600081602082378035828234f58015156039578182fd5b8082525050506014600cf3";

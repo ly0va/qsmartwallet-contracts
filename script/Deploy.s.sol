@@ -4,15 +4,15 @@ pragma solidity ^0.8.28;
 import {Script} from "forge-std/Script.sol";
 import {console} from "forge-std/console.sol";
 
-import {QuantumDeployment} from "./QuantumDeployment.sol";
-import {DeploymentsFile} from "./DeploymentsFile.sol";
+import {Create2Deployment} from "./Create2Deployment.sol";
+import {DeploymentsJson} from "./DeploymentsJson.sol";
 
-/// Deploys the production contracts at their fixed addresses (QuantumDeployment.sol).
+/// Deploys the production contracts at their fixed addresses (Create2Deployment.sol).
 ///
-///   ./script/deploy-quantum.sh               dry run against Sepolia
-///   ./script/deploy-quantum.sh --broadcast   sends the transactions
-///   forge script DeployQuantum --sig "print()"   the addresses for a new deployments.json entry
-contract DeployQuantum is Script, QuantumDeployment, DeploymentsFile {
+///   ./script/deploy-sepolia.sh               dry run against Sepolia
+///   ./script/deploy-sepolia.sh --broadcast   sends the transactions
+///   forge script Deploy --sig "print()"   the addresses for a new deployments.json entry
+contract Deploy is Script, Create2Deployment, DeploymentsJson {
     function run() external {
         vm.startBroadcast();
         Addresses memory a = _deploy();
